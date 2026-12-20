@@ -11,6 +11,8 @@
 - **阅读站（GitHub Pages）**：<https://gezhongjian.github.io/tianjing-siege-reader/>
 - **离线单文件**：<https://gezhongjian.github.io/tianjing-siege-reader/offline.html>（也可下载到本地直接双击打开，无需联网）
 
+> **访问说明**：当前网络直连 `github.io` 下载大文件很慢，因此 GitHub Pages 上的 `index.html` 仅作页面壳；它的 CSS、JS、数据与图版从**同一个公开仓库、固定提交**的 jsDelivr 镜像加载（由页面内 `<base>` 指定），以显著缩短首屏加载时间。`offline.html` 完全自包含、不依赖该 CDN。
+
 ## 这个实验在演示什么
 
 核心不是“用 AI 生成一篇文章”，而是展示 **DeepSeek Harness 的自动化定时任务能持续做完一个长周期、可审阅的小项目**：
@@ -53,6 +55,7 @@
 - `offline.html`：与站点同源打包的单文件版本（CSS、JS、数据、图片全部内联，可离线打开）；
 - `README.md`、`史料与图片署名.md`：实验声明、使用边界和第三方材料署名；
 - `.nojekyll`：关闭 Jekyll 处理，按纯静态文件发布。
+- `index.html` 在 GitHub Pages 上使用 jsDelivr 固定提交镜像加载站点资源；这是网络可达性折衷，不改变内容与数据来源。
 
 **没有包含**：本地研究日志、调度任务状态、原始网页下载档、临时脚本、内部进度／构建清单、个人路径或凭据。因此这个仓库是发布快照，不是本地研究工作区的完整镜像。
 
