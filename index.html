@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="天京围城（1862—1864）逐日史料查验：每天一句本日小结，逐日读曾国藩日记与太平天国史料，原文引句、证据等级与来源可展开核对。">
+<title>天京围城 · 逐日史料查验</title>
+<link rel="stylesheet" href="assets/styles.css">
+
+</head>
+<body>
+<header class="masthead">
+  <div class="brand">
+    <div class="eyebrow">TIANJING SIEGE · DAILY SOURCE READER · 1862—1864</div>
+    <h1>天京围城<em>逐日史料查验</em></h1>
+    <p class="dek">先读当天，再查出处。每天的叙述只出现一次；原文引句、证据等级、可信度与校勘说明收在「核对证据」里，需要时再展开。<span class="demo-note">实验项目 · 仅用于演示 DeepSeek Harness 的自动化定时任务，不是正式史学研究产品。</span></p>
+  </div>
+  <div class="header-stats" id="headerStats" aria-label="档案统计"></div>
+</header>
+<nav class="tabbar" aria-label="查验视图">
+  <button class="tabbtn active" data-view="archive">逐日档案</button>
+  <button class="tabbtn" data-view="gallery">史料图版</button>
+  <button class="tabbtn" data-view="method">证据与来源</button>
+  <span class="spacer"></span>
+  <span class="offline">本地数据 · 无需外网</span>
+  <button class="print-btn" id="printBtn" type="button">打印当前日</button>
+</nav>
+<main>
+  <section class="view active" id="view-archive" aria-label="逐日档案">
+    <div class="workspace">
+      <aside class="navigator" aria-label="日期导航">
+        <div class="nav-head">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
+            <input id="q" type="search" autocomplete="off" placeholder="搜日期、人物、事件、原文…" aria-label="搜索档案">
+            <button class="clear-q" id="clearQ" type="button" aria-label="清空搜索">×</button>
+          </div>
+          <div class="filters" id="filters">
+            <button class="filter-btn active" data-filter="all">全部<span class="n" id="nAll"></span></button>
+            <button class="filter-btn" data-filter="curated">曾校读<span class="n" id="nCur"></span></button>
+            <button class="filter-btn" data-filter="taiping">太平天国有卡<span class="n" id="nTP"></span></button>
+          </div>
+          <div class="quick-row"><span class="quick-label">重点日期</span><select id="quickSelect" aria-label="跳转重点日期"></select></div>
+        </div>
+        <div class="list-count"><span id="listLabel">全部日期</span><span id="listCount"></span></div>
+        <div class="daylist" id="daylist" tabindex="0" aria-label="日期列表"></div>
+      </aside>
+      <article class="sheet" id="daypane" aria-live="polite"></article>
+    </div>
+  </section>
+  <section class="view" id="view-gallery" aria-label="史料图版">
+    <div class="section-intro">
+      <div class="section-kicker">PLATES &amp; MATERIALITY · 不是逐日原件对位</div>
+      <h2>史料图版与实物外观</h2>
+      <p>四幅公开图像：一页李秀成供词手迹、两幅人物像、一册数字馆藏日记的泛黄封面。它们让文字有可感的史料形态，但不与具体日期逐日对位。</p>
+    </div>
+    <div class="gallery-note"><b>查验边界：</b>目前尚未取得与每一天文字逐日对位的曾国藩日记原稿扫描，图版不是任何一天的图像证据。人物像仅作辨认背景；洪秀全像为后世画像，并非照片；日记封面无字；李秀成供词图只示文献形态，本项目未据其图逐字释读。</div>
+    <div class="plates-feature" id="plateFeature"></div>
+    <div class="plates-rest" id="platesRest"></div>
+  </section>
+  <section class="view" id="view-method" aria-label="证据与来源">
+    <div class="method-wrap">
+      <div class="section-intro">
+        <div class="section-kicker">EVIDENCE, METHOD &amp; PROVENANCE</div>
+        <h2>怎样读这一册查验档</h2>
+        <p>正文只负责把当日有据的事讲清楚；是否可靠、谁说的、原文怎样、哪里存疑，请点每段下方的「核对证据」。</p>
+      </div>
+      <div class="method-lead">
+        <div class="method-quote"><h3>“每一天有一行”是覆盖，<br>不是替每方编一件事。</h3><p>曾国藩留下连续手书日记，但它是本人自述，网页OCR仍多讹字。太平天国一方没有逐日总账：即使把范围从洪秀全扩到诸王、军政、外交与粮荒，也只能按有据日期立卡。本档逐卡标明行动者与证据性质，把已校读文字、归因推测、其他人物、未校OCR和空白分开，让读者能回查。</p></div>
+        <div class="legend-box"><h3>证据层级速览</h3>
+          <div class="lv-row"><span class="lv">A</span><span>亲历者日记、亲笔文书、当事人供述。仍可能单源、经删改、记忆偏差或OCR残损。</span></div>
+          <div class="lv-row"><span class="lv">B</span><span>奏稿、上谕、实录等官方档案。可能有讳饰、邀功、宣传或后出编纂。</span></div>
+          <div class="lv-row"><span class="lv">C</span><span>后出编年、年谱、地方史。便于定位与对读，不等于同时代原件。</span></div>
+          <div class="lv-row"><span class="lv">D</span><span>现代研究、解释、历法换算或推断。须回看其所据材料。</span></div>
+        </div>
+      </div>
+      <div class="panel"><h3>阅读纪律</h3><ol class="rules" id="rules"></ol></div>
+      <div class="panel"><h3>来源登记 <small>点击证据里的来源编号可跳到这里</small></h3><div class="sourcelist" id="sourcelist"></div></div>
+      <div class="panel"><h3>本快照的边界 <small>不是全期定稿</small></h3><div id="limitsBox"></div><div class="snapshot" id="snapshotBox"></div></div>
+    </div>
+  </section>
+</main>
+<div class="footer"><div>天京围城逐日研究 · 逐日史料查验</div><div>文字与证据数据来自项目持久档；静态站点按文件读取，离线单文件另行打包；均不依赖外网。</div></div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图版放大"><div class="lb-inner"><div class="lb-img-wrap"><img id="lbImg" alt=""></div><div class="lb-bar"><div class="lb-caption" id="lbCaption"></div><button class="lb-close" id="lbClose" aria-label="关闭">×</button></div></div></div>
+<script src="assets/app.js"></script>
+</body>
+</html>
